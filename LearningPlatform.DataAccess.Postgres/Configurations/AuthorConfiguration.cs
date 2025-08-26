@@ -10,7 +10,8 @@ namespace LearningPlatform.DataAccess.Postgres.Configurations
         {
             builder.HasKey(a => a.Id);
             builder.HasOne(a => a.Course)
-                .WithOne(c => c.Author);
+                .WithOne(c => c.Author)
+                .HasForeignKey<AuthorEntity>(a => a.CourseId);
         }
     }
 }
